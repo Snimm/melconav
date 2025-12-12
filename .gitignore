@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+ollama.tgz
+*.log
+run_output.txt
+test_output.txt
+test_hazard_output*.txt
+test_sort_output*.txt
+image_assests/
+lib/
+bin/
+static/output.mp3
+.python-version
+uv.lock

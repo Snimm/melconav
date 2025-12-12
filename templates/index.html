@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLM Blind Guide Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts for premium feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>VLM Guide Dashboard</h1>
+            <div id="status-indicator" class="status-online">System Online</div>
+        </header>
+
+        <main>
+            <div class="top-section">
+                <!-- Video Feed -->
+                <div class="card video-card">
+                    <h2>
+                        Camera Feed
+                        <select id="cam-source" class="source-select">
+                            <option value="simulator">Simulator</option>
+                            <option value="webcam">Webcam</option>
+                            <option value="screen">Screen Share</option>
+                        </select>
+                    </h2>
+                    <div class="video-container">
+                        <img id="simVideo" src="{{ url_for('video_feed') }}" alt="Live Camera Feed">
+                        <video id="webcamVideo" autoplay playsinline
+                            style="display:none; width:100%; height:100%; object-fit: cover;"></video>
+                        <canvas id="captureCanvas" style="display:none;"></canvas>
+
+                        <div class="video-overlay">
+                            <button id="prev-image-btn" class="nav-arrow nav-prev" title="Previous Image">
+                                &#10094; <!-- Left Arrow Entity -->
+                            </button>
+                            <button id="next-image-btn" class="nav-arrow nav-next" title="Next Image">
+                                &#10095; <!-- Right Arrow Entity -->
+                            </button>
+                        </div>
+                    </div>
+                    <div class="video-overlay">
+                        <button id="next-image-btn" class="nav-arrow" title="Next Image">
+                            &#10095; <!-- Right Arrow Entity -->
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Map Visualization -->
+                <div class="card map-card">
+                    <h2>Live Map</h2>
+                    <div class="canvas-container">
+                        <canvas id="mapCanvas" width="400" height="300"></canvas>
+                    </div>
+                </div>
+
+                <!-- Depth Map -->
+                <div class="card depth-card">
+                    <h2>Depth Map</h2>
+                    <div class="video-container">
+                        <img id="simDepth" src="{{ url_for('depth_feed') }}" alt="Simulator Depth Feed"
+                            style="width:100%">
+                        <img id="webcamDepth" src="" alt="Webcam Depth Feed" style="display:none; width:100%">
+                    </div>
+                </div>
+
+                <!-- Navigation Info -->
+                <div class="card nav-card">
+                    <h2>Navigation</h2>
+                    <div class="nav-content">
+                        <div class="nav-section">
+                            <h3>Macro (Plan)</h3>
+                            <p id="nav-macro" class="nav-text">No active plan.</p>
+                        </div>
+                        <div class="nav-section">
+                            <h3>Micro (Next Step)</h3>
+                            <p id="nav-micro" class="nav-text">---</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Interface -->
+                <div class="card chat-card">
+                    <h2>Conversation</h2>
+                    <div id="chat-history" class="chat-history">
+                        <!-- Messages will be injected here -->
+                        <div class="message guide-message">
+                            <div class="bubble">System ready. Waiting for query...</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <form id="chat-form">
+                            <input type="text" id="user-input" placeholder="Ask 'Where am I?' or 'How do I go to...'"
+                                autocomplete="off">
+                            <button type="button" id="stop-btn" class="stop-btn" title="Stop" style="display: none;">
+                                <span class="stop-icon">⬜</span>
+                            </button>
+
+                            <button type="button" id="mic-btn" class="mic-btn" title="Speak">
+                                <span class="mic-icon">🎤</span>
+                            </button>
+                            <button type="submit" id="send-btn">Send</button>
+                        </form>
+                    </div>
+                    <div class="chat-controls">
+                        <button type="button" id="undo-btn" class="control-btn" title="Undo Last Interaction">↶
+                            Undo</button>
+                        <button type="button" id="reset-btn" class="control-btn" title="Reset Conversation">↻
+                            Reset</button>
+                    </div>
+                </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js', v=3) }}"></script>
+</body>
+
+</html>
